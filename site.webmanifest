@@ -1,0 +1,14 @@
+{
+  "name": "Danzastral Astrología",
+  "short_name": "Danzastral",
+  "description": "Lecturas de carta natal y revolución solar online con enfoque terapéutico.",
+  "lang": "es-CL",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#efe9e4",
+  "theme_color": "#efe9e4",
+  "icons": [
+    { "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
