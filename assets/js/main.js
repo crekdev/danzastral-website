@@ -166,6 +166,18 @@
     });
   });
 
+  /* Precios con fecha (preventa → valor final) ----------------------------
+     data-hasta="FECHA": se oculta desde esa fecha. data-desde="FECHA": se
+     muestra desde esa fecha (en el HTML viene con hidden). Así la landing
+     cambia sola de precio sin tener que editarla.                          */
+  var ahora = Date.now();
+  document.querySelectorAll("[data-hasta]").forEach(function (el) {
+    if (ahora >= Date.parse(el.getAttribute("data-hasta"))) el.hidden = true;
+  });
+  document.querySelectorAll("[data-desde]").forEach(function (el) {
+    if (ahora >= Date.parse(el.getAttribute("data-desde"))) el.hidden = false;
+  });
+
   /* Año actual en el footer ---------------------------------------------- */
   var year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();

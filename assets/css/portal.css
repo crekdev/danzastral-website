@@ -1,0 +1,143 @@
+/* ==========================================================================
+   Landing Workshop Portal 2027 — se carga después de styles.css y landing.css.
+   Reutiliza la estructura de la landing de taller y cambia a una portada clara
+   (cielo dorado al amanecer), dorado como acento y cápsulas con forma de arco.
+   ========================================================================== */
+
+[hidden] { display: none !important; }
+
+/* 1. Portada clara ---------------------------------------------------------- */
+.ptl-hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: min(50rem, calc(100svh - 4rem));
+  display: grid; align-items: center;
+  color: var(--tinta); background: #f4e2d0;
+  padding-block: clamp(3rem, 8vh, 5.5rem) clamp(2.5rem, 6vh, 4rem);
+}
+.ptl-hero__bg { position: absolute; inset: 0; z-index: -2; }
+.ptl-hero__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 80% 50%; }
+.ptl-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(251, 245, 238, 0.95) 0%, rgba(251, 245, 238, 0.86) 36%, rgba(251, 245, 238, 0.25) 60%, rgba(251, 245, 238, 0) 74%);
+}
+.ptl-hero__inner { max-width: 40rem; }
+.ptl-hero .label { color: var(--oro-osc); }
+.ptl-titulo {
+  font-family: var(--f-display); font-weight: 500; line-height: 0.95; letter-spacing: -0.01em;
+  font-size: clamp(3.6rem, 2.4rem + 5.6vw, 6.6rem); color: var(--tinta); margin: 0 0 0.3em;
+}
+.ptl-titulo em { font-style: italic; color: var(--damasco-osc); }
+.ptl-hero__sub { font-family: var(--f-display); font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem); line-height: 1.3; margin: 0 0 1.3rem; max-width: 32ch; color: var(--tinta); }
+
+.ptl-datos { list-style: none; margin: 0 0 0.6rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ptl-datos li {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.45rem 0.85rem; border-radius: 999px; font-size: var(--t-sm);
+  background: rgba(255, 252, 247, 0.72); border: 1px solid rgba(198, 163, 106, 0.55); color: var(--tinta);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.ptl-datos svg { width: 1rem; height: 1rem; flex: none; color: var(--oro-osc); }
+.ptl-datos .ptl-precio { background: var(--damasco); border-color: var(--damasco); font-weight: 600; color: var(--cafe); }
+.ptl-datos .ptl-precio svg { color: var(--cafe); }
+.ptl-preventa { font-size: var(--t-xs); color: var(--tinta-suave); margin: 0 0 1.5rem; }
+
+/* Facilitadora sobre fondo claro */
+.ptl-hero .lne-facilitan .lne-facilitan__titulo { color: var(--oro-osc); }
+.ptl-hero .lne-facilitan span { color: var(--tinta-suave); }
+.ptl-hero .lne-facilitan strong { color: var(--tinta); }
+.ptl-hero .lne-facilitan picture img { border-color: #fff; box-shadow: 0 8px 20px -10px rgba(120, 88, 60, 0.55); }
+
+/* 2. El 2027 a la vuelta de la esquina ------------------------------------- */
+.ptl-esquina .lne-soltar__img picture img { aspect-ratio: 4 / 3; object-position: 50% 60%; }
+.ptl-esquina__voz { font-family: var(--f-display); font-style: italic; font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); line-height: 1.35; color: var(--damasco-osc); }
+.ptl-esquina .lne-soltar__cierre { border-left-color: var(--oro); }
+
+/* 3. Cápsulas: columnas verticales con forma de portal --------------------- */
+.ptl-capsulas {
+  list-style: none; margin: 0 calc(var(--gutter) * -1); padding: 0.25rem var(--gutter) 1rem;
+  display: grid; grid-auto-flow: column; grid-auto-columns: min(74%, 17rem); gap: 1rem;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.ptl-capsulas::-webkit-scrollbar { display: none; }
+.ptl-capsula {
+  scroll-snap-align: center;
+  background: #fffaf4; border: 1px solid var(--lino); border-radius: 999px 999px 1.25rem 1.25rem;
+  padding: 0.55rem 0.55rem 1.35rem; text-align: center; box-shadow: 0 18px 36px -30px rgba(120, 88, 60, 0.5);
+}
+.ptl-capsula__img { position: relative; margin-bottom: 1.4rem; }
+.ptl-capsula__img picture img { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; border-radius: 999px 999px 0.9rem 0.9rem; }
+.ptl-capsula__num {
+  position: absolute; left: 50%; bottom: -1rem; transform: translateX(-50%);
+  width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--crema); border: 1px solid var(--oro); color: var(--oro-osc);
+  font-family: var(--f-caps); font-size: 0.8rem; letter-spacing: 0.05em;
+}
+.ptl-capsula h3 { font-size: 1.45rem; margin: 0 0 0.4rem; padding-inline: 0.5rem; }
+.ptl-capsula p { margin: 0; padding-inline: 0.75rem; font-size: var(--t-sm); color: var(--tinta-suave); }
+
+.ptl-diferido {
+  display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start;
+  max-width: 46rem; margin: 2rem auto 0; padding: 1.25rem 1.4rem;
+  background: var(--papel); border: 1px solid rgba(198, 163, 106, 0.6); border-radius: 1.25rem;
+}
+.ptl-diferido__icono { width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; background: var(--damasco-suave); color: var(--damasco-osc); }
+.ptl-diferido__icono svg { width: 1.4rem; height: 1.4rem; }
+.ptl-diferido h3 { font-size: 1.45rem; margin: 0 0 0.25rem; }
+.ptl-diferido p { margin: 0; font-size: var(--t-sm); color: var(--tinta-suave); }
+
+/* 4. Bitácora -------------------------------------------------------------- */
+.ptl-bitacora .lne-guia__img { max-width: 26rem; }
+.ptl-bitacora .checklist { margin-bottom: 1.4rem; }
+.ptl-bitacora__frase {
+  font-family: var(--f-display); font-style: italic; font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); line-height: 1.35;
+  color: var(--tinta); border-left: 2px solid var(--oro); padding-left: 1rem; margin: 0;
+}
+
+/* 5. Cierre y ticket ------------------------------------------------------- */
+.ptl-cierre__pregunta { font-weight: 600; color: var(--tinta) !important; }
+.ptl .lne-ticket .titulo-doble__main { font-size: clamp(2.6rem, 1.9rem + 3vw, 3.6rem); }
+.ptl .lne-ticket .giftcard__banda { background: var(--oro-osc); }
+.ptl .lne-ticket__detalle svg { color: var(--oro-osc); }
+.ptl-ticket__final { font-size: var(--t-sm); color: var(--damasco-osc); margin: -0.75rem auto 1.1rem; }
+.ptl-ticket__incluye {
+  display: flex; gap: 0.6rem; align-items: center; justify-content: center; text-align: left;
+  max-width: 22rem; margin: 0 auto 1.4rem; padding: 0.65rem 1rem;
+  background: var(--damasco-suave); border-radius: 1rem; font-size: var(--t-sm); font-weight: 500; color: var(--tinta);
+}
+.ptl-ticket__incluye svg { width: 1.3rem; height: 1.3rem; flex: none; color: var(--damasco-osc); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ptl-hero__inner > * { animation: aparecer 0.9s cubic-bezier(.2,.7,.2,1) both; }
+  .ptl-hero__inner > :nth-child(2) { animation-delay: 0.08s; }
+  .ptl-hero__inner > :nth-child(3) { animation-delay: 0.16s; }
+  .ptl-hero__inner > :nth-child(4) { animation-delay: 0.24s; }
+  .ptl-hero__inner > :nth-child(5) { animation-delay: 0.32s; }
+  .ptl-hero__inner > :nth-child(6) { animation-delay: 0.4s; }
+}
+
+@media (min-width: 40rem) {
+  .ptl-capsulas { grid-auto-flow: row; grid-template-columns: 1fr 1fr; overflow: visible; margin-inline: 0; padding-inline: 0; gap: 1.25rem; }
+}
+@media (min-width: 62rem) {
+  .ptl-hero [data-hero-cta] { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2.25rem; }
+  .ptl-hero .lne-facilitan { margin-top: 0; padding-left: 2.25rem; border-left: 1px solid rgba(156, 122, 67, 0.35); }
+  .ptl-esquina .lne-soltar__img { max-width: 27rem; margin-inline: auto; }
+  .ptl-esquina .lne-soltar__img picture img { aspect-ratio: 4 / 5; border-radius: var(--arco); object-position: 40% 50%; }
+  .ptl-capsulas { grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+}
+@media (max-width: 61.99rem) {
+  .ptl-hero { min-height: 0; align-items: end; padding-block: 10rem 2.25rem; }
+  .ptl-hero__sub { font-size: 1.3rem; margin-bottom: 1rem; }
+  .ptl-hero [data-hero-cta] { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.1rem; }
+  .ptl-hero .lne-facilitan .lne-facilitan__titulo { margin-bottom: 0.3rem; }
+  .ptl-hero__bg img { object-position: 76% 0; height: 72%; }
+  .ptl-hero::before {
+    background: linear-gradient(180deg, rgba(251, 245, 238, 0) 0, rgba(251, 245, 238, 0) 7rem, rgba(251, 245, 238, 0.9) 12.5rem, #fbf5ee 16rem, #f8efe6 100%);
+  }
+  .ptl-datos { gap: 0.4rem; }
+  .ptl-datos li { padding: 0.35rem 0.7rem; font-size: var(--t-xs); }
+  .ptl-preventa { margin-bottom: 1.1rem; }
+  .ptl-hero .lne-facilitan { margin-top: 0; }
+  .ptl-hero .lne-facilitan picture img { width: 3.1rem; height: 3.1rem; }
+  .ptl-hero .btn--participar { padding-inline: 1.5rem; }
+}
