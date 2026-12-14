@@ -265,7 +265,14 @@
     if (!carta.horaConocida) {
       var aviso = document.createElement("p");
       aviso.className = "cg-nota cg-astro-aviso";
-      aviso.textContent = "Sin tu hora de nacimiento no se puede calcular el ascendente ni las casas. La luna se calculó para el mediodía: si estaba cerca del cambio de signo, podría estar en el signo vecino.";
+      aviso.textContent = "Sin tu hora de nacimiento no se puede calcular el ascendente ni las casas. La luna se calculó para el mediodía: si estaba cerca del cambio de signo, podría estar en el signo vecino. Si naciste en Chile, Mari puede obtener tu acta de nacimiento con tu hora en el Registro Civil (tiene un costo): ";
+      var waHora = document.querySelector("#cg-ayuda-hora a");
+      if (waHora) {
+        var enlace = waHora.cloneNode(true);
+        enlace.setAttribute("data-ubicacion", "carta_gratis_resultado_sin_hora");
+        aviso.appendChild(enlace);
+        aviso.appendChild(document.createTextNode("."));
+      }
       cajaTres.appendChild(aviso);
     }
 

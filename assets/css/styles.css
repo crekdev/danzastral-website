@@ -620,3 +620,22 @@ strong { font-weight: 600; }
 .option .option__price--txt { font-size: 1.9rem; font-style: italic; color: var(--damasco-osc); }
 .option .option__price--txt small { display: block; font-style: normal; margin-top: 0.15rem; }
 @media (min-width: 62rem) { .options--3 { grid-template-columns: repeat(3, 1fr); } }
+
+/* 18. Invitación a la calculadora de carta astral (inicio, carta astral, revolución solar) */
+.hero-calc { margin: 1rem 0 0; font-size: var(--t-sm); }
+.hero-calc a { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--salvia-osc); font-weight: 600; text-decoration: underline; text-decoration-color: var(--salvia); }
+.hero-calc a:hover { color: var(--damasco-osc); }
+.hero-calc svg { width: 0.95rem; height: 0.95rem; color: var(--oro); flex: none; }
+.banda-calc-wrap { padding-block: clamp(2rem, 5vw, 3.5rem); }
+.banda-calc { display: grid; gap: 1.25rem; justify-items: center; align-items: center; text-align: center; padding: clamp(1.6rem, 4vw, 2.4rem); }
+.banda-calc__icono { width: 4.5rem; height: 4.5rem; color: var(--oro-osc); }
+.banda-calc__icono svg { width: 100%; height: 100%; }
+.banda-calc .label { margin-bottom: 0.5rem; }
+.banda-calc h2 { font-size: clamp(1.7rem, 1.3rem + 1.5vw, 2.4rem); margin: 0 0 0.5rem; }
+.banda-calc p { margin: 0; color: var(--tinta-suave); max-width: 40rem; }
+.banda-calc__txt p.label { color: var(--salvia-osc); }
+.banda-calc .btn { white-space: nowrap; align-self: center; height: auto; }
+@media (min-width: 62rem) {
+  .banda-calc { grid-template-columns: auto 1fr auto; justify-items: start; text-align: left; gap: 2rem; }
+  .banda-calc__icono { width: 5.5rem; height: 5.5rem; }
+}

@@ -151,7 +151,7 @@
   /* Medición de clics para Google Tag Manager (GTM-WCV49T2M) ---------------
      Cada enlace con data-track envía un evento al dataLayer. GA4, Meta Pixel
      u otras etiquetas se configuran en GTM con activadores de "Evento
-     personalizado" (agendar_click, whatsapp_click, talleres_click,
+     personalizado" (agendar_click, whatsapp_click, talleres_click, calculadora_click,
      giftcard_click, video_play), para no contar dos veces.                  */
   document.addEventListener("click", function (e) {
     var link = e.target.closest("a[data-track]");
