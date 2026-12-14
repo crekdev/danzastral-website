@@ -1,0 +1,10 @@
+Librerías de terceros usadas por la calculadora de carta astral (carta-astral-gratis.html)
+
+astronomy.browser.min.js — Astronomy Engine 2.1.19
+  https://github.com/cosinekitty/astronomy · Licencia MIT · Copyright (c) 2019-2023 Don Cross
+
+astrochart.min.js — AstroChart 3.0.2 (@astrodraw/astrochart)
+  https://github.com/AstroDraw/AstroChart · Licencia MIT
+
+assets/js/carta/ciudades.json — ciudades, coordenadas y zonas horarias de GeoNames
+  https://www.geonames.org/ · Licencia CC BY 4.0 (obtenidas del paquete geonamescache, MIT)

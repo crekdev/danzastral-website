@@ -1,0 +1,107 @@
+/* Danzastral — calculadora de carta astral (carta-astral-gratis.html)
+   Complementa styles.css; usa sus tokens de color y tipografía. */
+
+.cg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Hero con formulario ------------------------------------------------------- */
+.cg-hero__grid { align-items: start; }
+.cg-garantias { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 0.5rem; font-size: var(--t-sm); color: var(--tinta-suave); }
+.cg-garantias li { display: flex; align-items: center; gap: 0.6rem; }
+.cg-garantias img { flex: none; }
+
+.cg-form { padding: clamp(1.4rem, 4vw, 2.2rem); display: grid; gap: 1.1rem; width: 100%; max-width: 30rem; margin-inline: auto; }
+.cg-form__titulo { font-size: 1.7rem; margin: 0; }
+.cg-campo { display: grid; gap: 0.4rem; border: 0; margin: 0; padding: 0; min-width: 0; position: relative; }
+.cg-campo > label, .cg-campo legend { font-family: var(--f-caps); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--salvia-osc); padding: 0; margin-bottom: 0.4rem; }
+.cg-opcional { text-transform: none; letter-spacing: 0; font-family: var(--f-body); color: var(--tinta-suave); }
+.cg-form input[type="text"], .cg-form input[type="number"], .cg-form input[type="time"], .cg-form select {
+  width: 100%; min-height: 3rem; padding: 0.6rem 0.9rem;
+  font: inherit; font-size: 1rem; color: var(--tinta);
+  background: #fff; border: 1px solid var(--lino); border-radius: 0.8rem;
+  -webkit-appearance: none; appearance: none;
+}
+.cg-form select { background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6058' stroke-width='1.8'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.7rem center / 1rem; padding-right: 2rem; padding-left: 0.75rem; }
+.cg-form input:focus, .cg-form select:focus { outline: 2px solid var(--salvia); outline-offset: 1px; border-color: var(--salvia); }
+.cg-form input:disabled { background: var(--papel); color: var(--tinta-suave); }
+.cg-form [aria-invalid="true"] { border-color: var(--damasco-osc); }
+.cg-fila { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 5.2rem; gap: 0.5rem; }
+.cg-check { display: inline-flex; align-items: center; gap: 0.5rem; font-size: var(--t-sm); color: var(--tinta-suave); cursor: pointer; margin-top: 0.2rem; }
+.cg-check input { width: 1.1rem; height: 1.1rem; accent-color: var(--salvia-osc); }
+.cg-ayuda { font-size: var(--t-xs); color: var(--tinta-suave); margin: 0; line-height: 1.5; }
+.cg-error { margin: 0; padding: 0.7rem 0.9rem; border-radius: 0.8rem; background: var(--damasco-suave); color: #7a3f22; font-size: var(--t-sm); }
+.cg-enviar { width: 100%; justify-content: center; }
+.cg-privacidad { margin: 0; font-size: var(--t-xs); color: var(--tinta-suave); text-align: center; }
+
+/* Lista de ciudades */
+.cg-lugares {
+  position: absolute; z-index: 30; left: 0; right: 0; top: 5.4rem;
+  list-style: none; margin: 0; padding: 0.35rem; max-height: 18rem; overflow-y: auto;
+  background: #fff; border: 1px solid var(--lino); border-radius: 0.9rem; box-shadow: var(--sombra);
+}
+.cg-lugares li { padding: 0.55rem 0.7rem; border-radius: 0.6rem; cursor: pointer; line-height: 1.3; }
+.cg-lugares li strong { display: block; font-weight: 600; }
+.cg-lugares li span { font-size: var(--t-xs); color: var(--tinta-suave); }
+.cg-lugares li[aria-selected="true"], .cg-lugares li:hover { background: var(--salvia-suave); }
+
+/* Resultado ----------------------------------------------------------------- */
+.cg-resultado h2:focus { outline: none; }
+.cg-datos { font-size: var(--t-sm); }
+.cg-grid { display: grid; gap: 2.5rem; align-items: start; }
+.cg-rueda-wrap { margin: 0; }
+.cg-rueda { background: var(--crema); border: 1px solid var(--lino); border-radius: 50%; aspect-ratio: 1; max-width: 36rem; margin-inline: auto; overflow: hidden; }
+.cg-rueda svg { width: 100%; height: auto; display: block; }
+.cg-rueda--sin-hora [id$="-radix-axis"], .cg-rueda--sin-hora [id$="-radix-cusps"] { display: none; }
+.cg-leyenda { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.4rem; margin-top: 1rem; font-size: var(--t-xs); color: var(--tinta-suave); }
+.cg-leyenda__item { display: inline-flex; align-items: center; gap: 0.45rem; }
+.cg-linea { display: inline-block; width: 1.4rem; height: 2px; border-radius: 2px; }
+.cg-linea--armonia { background: var(--salvia-osc); }
+.cg-linea--tension { background: var(--damasco-osc); }
+
+.cg-detalle { display: grid; gap: 2rem; }
+.cg-tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.cg-astro { background: #fff; border: 1px solid var(--lino); border-radius: 1.1rem; padding: 0.9rem 0.4rem; text-align: center; }
+.cg-astro p { margin: 0; }
+.cg-astro__glifo { display: block; font-size: 1.6rem; line-height: 1; color: var(--oro-osc); margin-bottom: 0.4rem; font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols", var(--f-display); }
+.cg-astro__t { font-size: var(--t-xs); color: var(--tinta-suave); letter-spacing: 0.02em; }
+.cg-astro__signo { font-family: var(--f-display); font-size: clamp(1.2rem, 0.9rem + 1.6vw, 1.7rem); font-weight: 600; line-height: 1.2; color: var(--tinta); margin: 0.15rem 0 !important; }
+.cg-astro__info { font-size: var(--t-sm); color: var(--tinta-suave); white-space: pre-line; line-height: 1.45; }
+.cg-astro-aviso { grid-column: 1 / -1; }
+
+.cg-bloque h3 { font-size: 1.45rem; margin: 0 0 0.7rem; }
+.cg-tabla { width: 100%; border-collapse: collapse; font-size: var(--t-sm); background: #fff; border: 1px solid var(--lino); border-radius: 1rem; overflow: hidden; }
+.cg-tabla th, .cg-tabla td { padding: 0.5rem 0.8rem; text-align: left; border-bottom: 1px solid var(--lino); font-weight: 400; }
+.cg-tabla thead th { font-family: var(--f-caps); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--salvia-osc); background: var(--salvia-suave); }
+.cg-tabla tbody tr:last-child th, .cg-tabla tbody tr:last-child td { border-bottom: 0; }
+.cg-tabla tbody th, .cg-tabla td:nth-child(2) { white-space: nowrap; }
+.cg-tabla td:nth-child(3) { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cg-tabla .cg-col-casa { text-align: center; }
+.cg-tabla--sin-casas .cg-col-casa { display: none; }
+.cg-glifo { display: inline-block; min-width: 1.5em; margin-right: 0.15em; font-size: 1.15em; line-height: 1; text-align: center; color: var(--oro-osc); font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols", inherit; }
+.cg-nota { font-size: var(--t-xs); color: var(--tinta-suave); margin: 0.5rem 0 0; }
+
+.cg-aspectos { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.cg-aspecto { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.55rem 0.9rem; background: #fff; border: 1px solid var(--lino); border-left: 4px solid var(--oro); border-radius: 0.7rem; font-size: var(--t-sm); }
+.cg-aspecto small { color: var(--tinta-suave); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cg-aspecto--armonia { border-left-color: var(--salvia-osc); }
+.cg-aspecto--tension { border-left-color: var(--damasco-osc); }
+
+.cg-cta { margin-top: clamp(2.5rem, 6vw, 4rem); padding: clamp(1.6rem, 4vw, 2.6rem); display: grid; gap: 1.5rem; align-items: center; }
+.cg-cta h3 { font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.3rem); margin: 0 0 0.6rem; }
+.cg-cta p { margin: 0 0 0.6rem; color: var(--tinta-suave); }
+.cg-cta__precio { font-size: var(--t-sm); color: var(--tinta) !important; }
+.cg-otra { margin-top: 1.5rem; text-align: center; }
+
+.cg-guia li img { flex: none; }
+
+@media (max-width: 39.99rem) {
+  .cg-tabla th, .cg-tabla td { padding: 0.5rem 0.45rem; }
+  .cg-tabla { font-size: var(--t-xs); }
+}
+@media (min-width: 62rem) {
+  .cg-hero__grid { grid-template-columns: 1fr 1fr; }
+  .cg-grid { grid-template-columns: 1.1fr 1fr; gap: 3.5rem; }
+  .cg-cta { grid-template-columns: 1.5fr 1fr; }
+  .cg-cta .btn-row { flex-direction: column; align-items: stretch; }
+  .cg-cta .btn-row .btn { justify-content: center; }
+  .cg-guia { grid-template-columns: repeat(3, 1fr); }
+}
