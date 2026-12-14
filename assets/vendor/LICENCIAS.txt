@@ -1,10 +1,18 @@
-Librerías de terceros usadas por la calculadora de carta astral (carta-astral-gratis.html)
+Créditos — calculadora de carta astral de danzastral.cl (carta-astral-gratis.html)
 
-astronomy.browser.min.js — Astronomy Engine 2.1.19
-  https://github.com/cosinekitty/astronomy · Licencia MIT · Copyright (c) 2019-2023 Don Cross
+Datos de ciudades, coordenadas y zonas horarias
+  GeoNames — https://www.geonames.org/
+  Licencia Creative Commons Atribución 4.0 (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+  Se usa una selección de los datos, adaptada (nombres en español para algunas
+  ciudades y comunas de Santiago agregadas). Los datos se entregan "tal cual",
+  sin garantía de exactitud. Archivo: assets/js/carta/ciudades.json
 
-astrochart.min.js — AstroChart 3.0.2 (@astrodraw/astrochart)
-  https://github.com/AstroDraw/AstroChart · Licencia MIT
+Cálculo astronómico
+  Astronomy Engine 2.1.19 — https://github.com/cosinekitty/astronomy
+  Licencia MIT · Copyright (c) 2019-2023 Don Cross
+  Archivo: assets/vendor/astronomy.browser.min.js
 
-assets/js/carta/ciudades.json — ciudades, coordenadas y zonas horarias de GeoNames
-  https://www.geonames.org/ · Licencia CC BY 4.0 (obtenidas del paquete geonamescache, MIT)
+Dibujo de la rueda
+  AstroChart 3.0.2 (@astrodraw/astrochart) — https://github.com/AstroDraw/AstroChart
+  Licencia MIT
+  Archivo: assets/vendor/astrochart.min.js
